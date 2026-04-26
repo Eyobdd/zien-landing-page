@@ -1,0 +1,319 @@
+@import "tailwindcss";
+
+/* ============================================
+   ZIEN DESIGN SYSTEM v3.0
+   ============================================ */
+:root {
+  /* Core Backgrounds */
+  --color-bg: #111111;
+  --color-surface: #1a1a1a;
+  --color-surface-raised: #222222;
+
+  /* Brand: Cream */
+  --color-cream: #e8d8d5;
+  --color-cream-dim: rgba(232, 216, 213, 0.5);
+  --color-cream-faint: rgba(232, 216, 213, 0.15);
+
+  /* Brand: Dusty Sage */
+  --color-sage: #7d9181;
+  --color-sage-dim: rgba(125, 145, 129, 0.5);
+  --color-sage-faint: rgba(125, 145, 129, 0.15);
+
+  /* Text Hierarchy */
+  --color-text-primary: #e8d8d5;
+  --color-text-secondary: #8a807d;
+  --color-text-muted: #5a5654;
+  --color-text-disabled: #3a3836;
+
+  /* UI Elements */
+  --color-border: #2a2a2a;
+  --color-border-subtle: #222222;
+  --color-frame-stroke: #3a3a3a;
+  --color-error: #a65d5d;
+
+  /* Rating Scale (Emotional Colors for Zine Cards) */
+  --color-rating-minus2: #252525;
+  --color-rating-minus1: #353535;
+  --color-rating-0: #454545;
+  --color-rating-plus1: #4a5c4e;
+  --color-rating-plus2: #3d4a40;
+
+  /* Spacing */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-10: 40px;
+  --space-12: 48px;
+  --space-16: 64px;
+  --space-20: 80px;
+  --space-24: 96px;
+
+  /* Radius */
+  --radius-sm: 2px;
+  --radius-md: 3px;
+  --radius-lg: 6px;
+  --radius-xl: 8px;
+  --radius-2xl: 12px;
+  --radius-full: 9999px;
+
+  /* Shadows */
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.3);
+  --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.4);
+  --shadow-lg: 0 8px 24px rgba(0, 0, 0, 0.5);
+  --shadow-xl: 0 16px 48px rgba(0, 0, 0, 0.6);
+
+  /* Transitions */
+  --transition-fast: 0.15s ease;
+  --transition-base: 0.2s ease;
+  --transition-slow: 0.3s ease;
+  --transition-slower: 0.5s ease;
+
+  /* Type Scale */
+  --font-size-xs: 9px;
+  --font-size-sm: 11px;
+  --font-size-md: 13px;
+  --font-size-lg: 16px;
+  --font-size-xl: 20px;
+  --font-size-2xl: 26px;
+}
+
+/* ============================================
+   BASE
+   ============================================ */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  background-color: var(--color-bg);
+  color: var(--color-cream);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* ============================================
+   TYPOGRAPHY UTILITIES
+   ============================================ */
+.font-sans {
+  font-family: var(--font-inter, 'Inter', sans-serif);
+}
+
+.font-serif {
+  font-family: var(--font-playfair, 'Playfair Display', serif);
+}
+
+.font-mono {
+  font-family: var(--font-jetbrains, 'JetBrains Mono', monospace);
+}
+
+/* ============================================
+   LOGO ANIMATIONS (Processing Screen)
+   ============================================ */
+@keyframes logo-wobble {
+
+  0%,
+  100% {
+    transform: rotate(-2deg);
+  }
+
+  50% {
+    transform: rotate(2deg);
+  }
+}
+
+@keyframes page-pulse-back {
+
+  0%,
+  20% {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+
+  35% {
+    opacity: 0.4;
+    transform: scale(0.98);
+  }
+
+  50%,
+  80% {
+    opacity: 0.7;
+    transform: scale(1);
+  }
+
+  95%,
+  100% {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+}
+
+@keyframes page-pulse-front {
+
+  0%,
+  100% {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+
+  15% {
+    opacity: 0.6;
+    transform: scale(0.98);
+  }
+
+  30%,
+  70% {
+    opacity: 1;
+    transform: scale(1);
+  }
+
+  85% {
+    opacity: 0.6;
+    transform: scale(0.98);
+  }
+}
+
+@keyframes eye-blink {
+
+  0%,
+  45%,
+  55%,
+  100% {
+    transform: scaleY(1);
+  }
+
+  50% {
+    transform: scaleY(0.1);
+  }
+}
+
+@keyframes progress-fill {
+  from {
+    width: 0%;
+  }
+
+  to {
+    width: 100%;
+  }
+}
+
+.animate-logo-wobble {
+  animation: logo-wobble 2s ease-in-out infinite;
+  transform-origin: center;
+}
+
+.animate-page-pulse-front {
+  animation: page-pulse-front 2.5s ease-in-out infinite;
+}
+
+.animate-page-pulse-back {
+  animation: page-pulse-back 2.5s ease-in-out infinite;
+}
+
+.animate-eye-blink {
+  animation: eye-blink 3s ease-in-out infinite;
+  animation-delay: 1s;
+  transform-origin: center;
+}
+
+/* ============================================
+   TYPEWRITER CURSOR
+   ============================================ */
+@keyframes cursor-blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0; }
+}
+
+/* ============================================
+   TEXT BREATHE (Processing Screen)
+   ============================================ */
+@keyframes text-breathe {
+  0%, 100% { opacity: 0.7; }
+  50% { opacity: 1; }
+}
+
+.animate-text-breathe {
+  animation: text-breathe 3s ease-in-out infinite;
+}
+
+/* ============================================
+   SCROLL LOCK (used during /zien animation)
+   ============================================ */
+html[data-scroll-lock],
+html[data-scroll-lock] body {
+  overflow: hidden !important;
+  height: 100dvh !important;
+  max-height: 100dvh !important;
+}
+
+html[data-scroll-lock]::-webkit-scrollbar,
+html[data-scroll-lock] body::-webkit-scrollbar,
+html[data-scroll-lock] *::-webkit-scrollbar {
+  display: none !important;
+  width: 0 !important;
+}
+
+html[data-scroll-lock],
+html[data-scroll-lock] body {
+  scrollbar-width: none !important;
+}
+
+/* ============================================
+   SLIDE-UP BAR (mobile Home button on /zien)
+   ============================================ */
+@keyframes slideUpBar {
+  from {
+    transform: translateY(100%);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+/* ============================================
+   CHRONICLE CELL PULSE (landing from fold animation)
+   ============================================ */
+@keyframes chronicle-pulse {
+  0%   { box-shadow: 0 0 0 rgba(232,216,213,0); border-color: rgba(232,216,213,0.5); transform: scale(1); }
+  40%  { box-shadow: 0 0 20px rgba(232,216,213,0.4); border-color: rgba(232,216,213,1); transform: scale(1.04); }
+  100% { box-shadow: 0 0 0 rgba(232,216,213,0); border-color: rgba(232,216,213,0.5); transform: scale(1); }
+}
+
+.animate-chronicle-pulse {
+  animation: chronicle-pulse 1000ms ease-out 200ms both;
+}
+
+/* ============================================
+   THOUGHT-STREAM DRIFT (Landing Page)
+   ============================================ */
+@keyframes drift {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-50%); }
+}
+
+/* ============================================
+   SCROLLBAR
+   ============================================ */
+::-webkit-scrollbar {
+  width: 4px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--color-bg);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--color-border);
+  border-radius: var(--radius-full);
+}
